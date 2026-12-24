@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TubeFetch — YouTube Video Downloader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Static Frontend • GitHub Pages Demo</div>
+      <h1>Tube<span>Fetch</span></h1>
+      <p class="subtitle">
+        Paste any YouTube video or Shorts link to preview details, pick a format, and test your deployment.
+      </p>
+    </header>
+
+    <section class="card search-card">
+      <form id="url-form" class="url-form" novalidate>
+        <div class="input-wrapper">
+          <input
+            id="youtube-url"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            autocomplete="off"
+            aria-label="YouTube Video URL"
+            required
+          />
+          <button type="button" id="paste-btn" class="ghost-btn" title="Paste from clipboard">
+            Paste
+          </button>
+        </div>
+        <button type="submit" id="fetch-btn" class="primary-btn">
+          Get Video
+        </button>
+      </form>
+
+      <div class="quick-actions">
+        <span>Try an example:</span>
+        <button type="button" id="sample-btn" class="link-btn">
+          Load Sample Video
+        </button>
+      </div>
+    </section>
+
+    <section id="result-card" class="card result-card hidden" aria-live="polite">
+      <div class="video-preview">
+        <div class="thumb-wrap">
+          <img id="video-thumb" src="" alt="Video thumbnail" />
+          <span class="thumb-tag">YouTube</span>
+        </div>
+        <div class="video-meta">
+          <h2 id="video-title">Loading video details...</h2>
+          <p id="video-author" class="author">Channel: —</p>
+          <p id="video-id-label" class="video-id">Video ID: —</p>
+          <button type="button" id="download-thumb-btn" class="secondary-btn">
+            Save Thumbnail (.jpg)
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="format-section">
+        <label class="section-label">Select Quality / Format</label>
+        <div class="format-grid" id="format-grid">
+          <button type="button" class="format-pill active" data-format="1080p MP4">
+            <strong>1080p</strong>
+            <span>Full HD • MP4</span>
+          </button>
+          <button type="button" class="format-pill" data-format="720p MP4">
+            <strong>720p</strong>
+            <span>HD • MP4</span>
+          </button>
+          <button type="button" class="format-pill" data-format="360p MP4">
+            <strong>360p</strong>
+            <span>Standard • MP4</span>
+          </button>
+          <button type="button" class="format-pill" data-format="MP3 Audio">
+            <strong>Audio</strong>
+            <span>128kbps • MP3</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="download-actions">
+        <button type="button" id="download-btn" class="primary-btn full-width">
+          Download 1080p MP4
+        </button>
+      </div>
+
+      <div id="progress-wrap" class="progress-wrap hidden">
+        <div class="progress-header">
+          <span id="progress-label">Preparing...</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <details class="api-settings">
+        <summary>Optional: Connect a Backend API URL</summary>
+        <p class="api-note">
+          GitHub Pages only hosts static HTML/CSS/JS. To download real video streams, connect your own backend server (e.g. yt-dlp API). Without a backend, the button runs in UI Demo Mode.
+        </p>
+        <input
+          id="api-endpoint"
+          type="url"
+          placeholder="https://your-backend-api.example.com/download"
+          aria-label="Optional Backend API URL"
+        />
+      </details>
+    </section>
+
+    <div id="status-toast" class="toast hidden" role="status"></div>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS &amp; Vanilla JS • Deployed on GitHub Pages</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
